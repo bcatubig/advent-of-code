@@ -79,3 +79,9 @@ _deps
 !go.mod
 
 **/inputs/**
+
+### Python ###
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

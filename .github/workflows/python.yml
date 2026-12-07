@@ -1,0 +1,33 @@
+name: Python Workflow
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "**/python/**"
+      - ".github/workflows/python.yml"
+
+jobs:
+  test:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: ["2026/python"]
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          working-directory: ${{ matrix.dir }}
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Check formatting
+        run: uv run --locked ruff format --check .
+      - name: Lint
+        run: uv run --locked ruff check .
+      - name: Run tests
+        run: uv run --locked pytest
